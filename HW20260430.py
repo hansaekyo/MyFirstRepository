@@ -47,4 +47,95 @@ numbers = [1, 2, 3, 4, 5]
 
 """
 
-numbers = [1, 2, 3, 4, 5]
+# region 
+# numbers = [1, 2, 3, 4, 5]
+
+# for num in iter(numbers):
+#     print(num)
+# endregion
+
+
+"""
+7. 주어진 리스트에서 next() 함수를 사용하여 각 요소를 하나씩 출력하세요. StopIteration 예외를 처리하여 출력이 끝날 때까지 반복되도록 하세요.
+fruits = ["apple", "banana", "cherry"]
+"""
+
+# region 
+# fruits = ["apple", "banana", "cherry"]
+
+# iterFruits = iter(fruits)
+
+
+# try:
+#     print(next(iterFruits))
+#     print(next(iterFruits))
+#     print(next(iterFruits))
+    
+#     print(next(iterFruits))
+
+# except Exception as e:
+#     print(e)
+# endregion
+
+
+"""
+8. 0부터 9까지의 숫자를 이터레이터로 순회하며, 각 숫자의 제곱을 출력하는 프로그램을 작성하세요.
+"""
+# region 
+# class IterSqare:
+#     def __init__(self, data):
+#         self.data = data
+#         self.pos = 0
+
+#     def __iter__(self):
+#         return self
+
+#     def __next__(self):
+#         if self.pos >= len(self.data):
+#             raise StopIteration("더 이상 데이터 없음")
+        
+#         value = self.data[self.pos] ** 2
+#         self.pos += 1
+
+#         return value
+
+# iterNums = IterSqare(range(10))
+
+# try:
+#     for sqNum in iterNums:
+#         print(sqNum)
+# except:
+#     pass
+
+# endregion
+
+
+
+"""
+9. 0부터 10까지의 숫자 중 짝수만 출력하는 프로그램을 작성하세요. 이때, 이터레이터를 사용해야 합니다.
+"""
+class EvenNums:
+    def __init__(self, maxNum):
+        self.data = range(maxNum + 1)
+        self.pos = 0
+    def __iter__(self):
+        return self
+        
+    def __next__(self):
+        if self.pos >= len(self.data):
+            raise StopIteration("끝!!!")
+        
+        value = self.data[self.pos]
+        self.pos += 1
+
+        if value % 2 == 0:
+            return value 
+
+iterEvens = EvenNums(10)
+for num in iterEvens:
+    print(num)
+
+genIter = (num for num in range(11) if num % 2 == 0)
+
+for num in genIter:
+    print(num)
