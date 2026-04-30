@@ -122,14 +122,12 @@ class EvenNums:
         return self
         
     def __next__(self):
-        if self.pos >= len(self.data):
-            raise StopIteration("끝!!!")
-        
-        value = self.data[self.pos]
-        self.pos += 1
-
-        if value % 2 == 0:
-            return value 
+        for i in range(self.pos, len(self.data)):
+            value = self.data[i]
+            self.pos += 1
+            if value % 2 == 0:
+                return value 
+        raise StopIteration("끝!!!")
 
 iterEvens = EvenNums(10)
 for num in iterEvens:
