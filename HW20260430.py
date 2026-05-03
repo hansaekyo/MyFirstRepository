@@ -141,3 +141,34 @@ fruits = ["apple", "banana", "cherry"]
 
 # for num in genIter:
 #     print(num)
+
+
+"""
+10. MyRange라는 이름의 클래스를 만들어, range()와 같은 기능을 하는 이터레이터를 작성하세요. start, stop, step을 인자로 받아서 동작해야 하며, __iter__()와 __next__() 메서드를 구현해야 합니다.
+"""
+
+# region 
+# class MyRange:
+#     def __init__(self, start, stop, step):
+#         self.start = start
+#         self.stop = stop
+#         self.step = step
+        
+#     def __iter__(self):
+#         return self
+
+#     def __next__(self):
+#         if self.step > 0 and self.start >= self.stop:
+#             raise StopIteration
+
+#         if self.step < 0 and self.start <= self.stop:
+#             raise StopIteration
+
+#         value = self.start
+#         self.start += self.step
+#         return value
+
+# my_range = MyRange(0, 10, 2)
+# for i in my_range:
+#     print(i, end="/")
+# endregion
