@@ -114,26 +114,30 @@ fruits = ["apple", "banana", "cherry"]
 """
 9. 0부터 10까지의 숫자 중 짝수만 출력하는 프로그램을 작성하세요. 이때, 이터레이터를 사용해야 합니다.
 """
-class EvenNums:
-    def __init__(self, maxNum):
-        self.data = range(maxNum + 1)
-        self.pos = 0
-    def __iter__(self):
-        return self
+# class EvenNums:
+#     def __init__(self, maxNum):
+#         self.data = range(maxNum + 1)
+#         self.pos = 0
+#     def __iter__(self):
+#         return self
         
-    def __next__(self):
-        for i in range(self.pos, len(self.data)):
-            value = self.data[i]
-            self.pos += 1
-            if value % 2 == 0:
-                return value 
-        raise StopIteration("끝!!!")
+#     def __next__(self):
+#         for num in self.data:
+#             if self.pos >= len(self.data):
+#                 raise StopIteration("끝!!!")
 
-iterEvens = EvenNums(10)
-for num in iterEvens:
-    print(num)
+#             value = self.data[self.pos]
+#             self.pos += 1
+#             if value % 2 == 0:
+#                 return value 
 
-genIter = (num for num in range(11) if num % 2 == 0)
+# iterEvens = EvenNums(10)
+# for num in iterEvens:
+#     print(num)
 
-for num in genIter:
-    print(num)
+
+# comprehension을 쓰면
+# genIter = (num for num in range(11) if num % 2 == 0)
+
+# for num in genIter:
+#     print(num)
